@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Config Auditor</title>
+    <style>
+        :root {
+            --bg-color: #1e293b; /* Slate 800 */
+            --card-color: #334155; /* Slate 700 */
+            --text-color: #f1f5f9; /* Slate 100 */
+            --accent-color: #3b82f6; /* Blue 500 */
+            --border-color: #475569; /* Slate 600 */
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .card {
+            background-color: var(--card-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        input[type="file"] {
+            border: 2px dashed var(--border-color);
+            padding: 20px;
+            display: block;
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: var(--bg-color);
+        }
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #2563eb; /* Blue 600 */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>⚙️ Configuration Compliance Auditor</h1>
+            <p style="text-align: center; margin-bottom: 30px;">Upload your YAML/JSON configuration file to scan against security and performance policies. 100% local analysis.</p>
+            
+            <form method="POST" action="/audit" enctype="multipart/form-data">
+                <label for="config_file">Select Config File (YAML/JSON):</label>
+                <input type="file" id="config_file" name="config_file" accept=".yaml, .yml, .json" required>
+                <button type="submit">🚀 Run Audit Scan</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
